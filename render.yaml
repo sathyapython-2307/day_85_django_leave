@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: leave-management
+    env: python
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "gunicorn leave_management.wsgi:application"
+    envVars:
+      - key: DJANGO_SETTINGS_MODULE
+        value: leave_management.settings
